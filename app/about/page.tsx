@@ -3,7 +3,11 @@ import AboutPageContent from '../components/AboutPageContent'
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'Andy Wentzloff — IT professional and developer with 15+ years of experience in infrastructure, cloud, and web development.',
+  description:
+    'Andrew Wentzloff, technologist and creator with 15 years of experience spanning enterprise infrastructure, cloud identity, and web development.',
+  alternates: {
+    canonical: 'https://andificus.com/about',
+  },
 }
 
 export default function AboutPage() {

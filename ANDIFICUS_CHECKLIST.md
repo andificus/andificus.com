@@ -14,58 +14,56 @@ High-impact, low-risk changes that can be done now. Each is a self-contained com
 
 ### Homepage (`HomePageContent.tsx`)
 
-- [ ] **Replace "Skills and Tools" with "Current Explorations"**
+- [x] **Replace "Skills and Tools" with "Current Explorations"**
   Replace the 8-card framework list (Next.js, React, TypeScript etc.) with a section framed around curiosity and active inquiry. No technology names as headers. No category labels. Focus on what is being learned and explored, not what tools are in use. This is the single highest-impact brand change.
 
-- [ ] **Replace emoji icons on focus cards**
+- [x] **Replace emoji icons on focus cards**
   Remove ☁️, 💻, 📷 from the Current Focus cards. Replace with small geometric SVG markers derived from the mark's visual language — a diamond, a minimal circle, a short rule. Gold, small, architectural.
 
-- [ ] **Add `Divider` component between sections**
-  Insert the existing `Divider` component (already built, currently unused) between each homepage section. Three dividers total. Adds ceremony and breath to the page with no content changes.
+- [x] **Add `Divider` component between sections**
+  Insert the existing `Divider` component (already built, currently unused) between each homepage section. Adds ceremony and breath to the page.
 
-- [ ] **Reduce hero to a single primary CTA**
-  Remove the ghost "Connect" button. Keep one primary action only. Consider changing "About Me" to "Enter" or "Explore" — language that communicates place rather than profession. The scroll indicator is the implicit secondary invitation.
+- [x] **Reduce hero to a single primary CTA**
+  Remove the ghost "Connect" button. Keep one primary action only ("Enter"). The scroll indicator is the implicit secondary invitation.
 
-- [ ] **Audit gold card top borders**
-  Not every card needs `borderTop: '2px solid var(--gold)'`. Reserve the gold top border for one featured or elevated card per section. Use `--border` for standard cards. Gold should feel like an intentional signal, not a default decoration.
+- [x] **Audit gold card top borders**
+  Reserve the gold top border (`.cardFeatured`) for one featured or elevated card per section. Use `--border` for standard cards.
 
 ### About Page (`AboutPageContent.tsx`)
 
-- [ ] **Fix h1 styling for Andrew Wentzloff**
-  Remove `fontWeight: 800` and `letterSpacing: '-0.03em'`. Apply `.titleHeading` CSS class. The current values fight Cinzel's natural character (Cinzel is inscriptional, positive-tracking — forcing 800 weight and negative tracking compresses it into a different font entirely).
+- [x] **Fix h1 styling for Andrew Wentzloff**
+  Remove `fontWeight: 800` and `letterSpacing: '-0.03em'`. Apply `.titleHeading` CSS class so Cinzel breathes naturally.
 
-- [ ] **Remove or update the stats row**
-  "AZ-104 In Progress" is cert-adjacent and specifically against content rules. Remove it. Either keep the remaining stats ("15+" and "100") or remove the row entirely and let the narrative carry the weight.
+- [x] **Remove or update the stats row**
+  Removed completely so the narrative carries the weight.
 
-- [ ] **Fix icon wrapper border-radius on focus cards**
-  The focus card icon containers have `borderRadius: 12` — a rounded container inside a sharp-cornered card is a visual inconsistency. Change to `borderRadius: 0` or remove the background wrapper entirely.
+- [x] **Fix icon wrapper border-radius on focus cards**
+  Removed rounded containers and emoji icons; replaced with sharp architectural gold geometric SVG markers.
 
 ---
 
 ## Tier 2 — Next Phase Improvements
 
-Do after Tier 1 is merged. These are more involved rewrites.
-
 ### Homepage
 
-- [ ] **Redesign the Connect section**
-  Currently a plain card with two buttons. Should feel like a threshold — a point of arrival at the end of the page journey. More vertical space, the Andificus mark at very low opacity as a centered background element, a more considered invitation rather than "Find me on LinkedIn and GitHub."
+- [x] **Redesign the Connect section**
+  Redesigned as a ceremonial threshold with generous vertical space, low-opacity centered Andificus mark watermark, and a considered invitation.
 
-- [ ] **Refine Current Focus card descriptions**
-  Current descriptions read as professional summaries ("enterprise-scale cloud operations," "From architecture decisions to production deployments"). Rewrite them as brief dispatches from active explorations — personal, process-oriented, curious. "Capturing moments and studying light" is closer to the right voice.
+- [x] **Refine Current Focus card descriptions**
+  Rewritten as brief, personal, process-oriented dispatches from active work.
 
 ### Footer (`Footer.tsx`)
 
-- [ ] **Add Andificus mark to footer**
-  The mark at 8–10% opacity as a centered background element. Add "Create · Explore · Understand" in small Cinzel tracking below the copyright. Closes the page with the brand rather than just a legal line.
+- [x] **Add Andificus mark to footer**
+  Added centered mark at ~8.5% opacity as a background element, `"Create · Explore · Understand"` in tracked Cinzel below copyright, and clean navigation links.
 
 ### About Page
 
-- [ ] **Full About page visual redesign**
-  - Move all inline styles to CSS classes
-  - Apply consistent card treatment (no mixed border-radius values)
-  - Update the hero photo treatment to match the new design language (square crop or architectural frame rather than circle)
-  - Update section descriptions to match the brand voice refinements from Tier 1
+- [x] **Full About page visual redesign**
+  - Moved inline styles to CSS classes in `globals.css`
+  - Applied consistent sharp-cornered card treatment
+  - Updated hero portrait to an architectural square frame with gold corner brackets
+  - Updated section copy and metadata to match brand voice and content rules
 
 ---
 
@@ -78,11 +76,11 @@ Build when content or infrastructure is ready. Do not scaffold ahead of content.
 - [ ] **Add "Selected Work" section**
   A curated 2–3 item showcase of actual projects. Becomes the homepage centerpiece when Portfolio content exists. Do not add placeholder cards — only real work earns this section.
 
-- [ ] **Add a brand manifesto section**
-  A short block between the hero and first content section. Not a bio, not a tagline — a brief philosophical statement about what Andificus is and why it exists. Something a visitor reads once and understands they've entered something intentional.
+- [x] **Add a brand manifesto section**
+  Added "The Observatory" philosophical statement between the hero and Current Focus.
 
-- [ ] **Build ambient constellation layer**
-  A very faint `Constellation` component behind the hero — slow drift, occasional star, reduced-motion aware. Completes the digital observatory atmosphere without competing with content.
+- [x] **Build ambient constellation layer**
+  Added lightweight, reduced-motion-aware `Constellation` SVG layer behind the hero.
 
 ### Navigation (expand only as content arrives)
 
@@ -97,14 +95,14 @@ Build when content or infrastructure is ready. Do not scaffold ahead of content.
 
 Standalone technical tasks not tied to visual changes.
 
-- [ ] **Vercel Web Analytics**
-  Install `@vercel/analytics`, add `<Analytics />` to `app/layout.tsx`. Free on Hobby plan, collection pauses if limit is reached — no charges possible. One package, one component, done.
+- [x] **Vercel Web Analytics**
+  Installed `@vercel/analytics` and added `<Analytics />` to `app/layout.tsx`.
 
-- [ ] **Apple touch icon**
-  Add a 180×180px square crop of the Andificus mark to `public/apple-touch-icon.png`. Shows when someone adds the site to their iPhone home screen. No code change needed — Next.js picks it up automatically.
+- [x] **Apple touch icon**
+  Generated 180×180px obsidian-framed Andificus mark at `public/apple-touch-icon.png`.
 
 - [ ] **`opengraph-image.tsx` — verify mark renders in production**
-  The OG image fetches the mark from `https://andificus.com`. Confirm it renders correctly after the first production deploy with the mark file present.
+  The OG image fetches the mark from `https://andificus.com`. Confirm it renders correctly after production deploy.
 
 - [ ] **Finalize Andificus SVG logo**
   The SVG rebuild is in progress in Inkscape. Once complete:
@@ -118,12 +116,9 @@ Standalone technical tasks not tied to visual changes.
   When the first Portfolio or Journal content is ready, introduce a lightweight typed content layer (Velite or Content Collections) to load MDX files and project data files at build time.
 
 - [ ] **Lighthouse audit**
-  Run after Tier 1 and Tier 2 changes are merged. Confirm 100/100/100/100 is maintained. The known unscored items (`unsafe-inline` in script-src and Trusted Types) are Next.js framework limitations — do not attempt to fix them.
+  Run after merging `dev` to `main`. Confirm 100/100/100/100 is maintained. The known unscored items (`unsafe-inline` in script-src and Trusted Types) are Next.js framework limitations — do not attempt to fix them.
 
-- [ ] **`metadata.alternates.canonical`** — add to layout.tsx
-  ```ts
-  alternates: { canonical: 'https://andificus.com' }
-  ```
+- [x] **`metadata.alternates.canonical`** — added to `app/layout.tsx` and `app/about/page.tsx`
 
 ---
 
@@ -136,15 +131,17 @@ Track merged and deployed items here.
 - [x] Dark-only theme — light mode and toggle removed
 - [x] New design tokens — Replit-aligned palette (`#0a0a0a`, `#D4A843`, `#d9d9d9`)
 - [x] Cinzel loaded via `next/font/google`
-- [x] NavBar rebuilt — mobile hamburger menu, full-screen overlay
-- [x] Motion.tsx cleaned — IllustrationFrame/IllustrationCard removed
+- [x] NavBar rebuilt — mobile hamburger menu, full-screen overlay, Next.js Link, Escape close, active route indicator
+- [x] Motion.tsx cleaned — IllustrationFrame/IllustrationCard removed, `prefers-reduced-motion` support added
 - [x] ThemeProvider simplified — hard-sets dark
 - [x] `globals.css` rewritten — glass removed, architectural surfaces, sharp corners, gold corner brackets
 - [x] `robots.txt` cleaned — dashboard/profile/settings Disallow entries removed
 - [x] `opengraph-image.tsx` created — auto-generated OG image
 - [x] `AndificusLogo.tsx` updated — `var(--font-cinzel)`, `height * 0.5` wordmark ratio
-- [x] Divider component created — celestial diamond separator
-- [x] Hero redesigned — full viewport, centered mark, ANDIFICUS at `clamp(28px, 6.5vw, 76px)`, `whiteSpace: nowrap`
+- [x] Divider component created — celestial diamond separator, wired across Home and About pages
+- [x] Hero redesigned — full viewport, centered mark, ANDIFICUS at `clamp(28px, 6.5vw, 76px)`, `whiteSpace: nowrap`, single primary CTA, ambient Constellation backdrop
 - [x] Hero glow — `drop-shadow` on mark, radial-gradient ambient (fixes mobile clipping)
-- [x] About page photo — `andy.jpg` at 160×160
+- [x] About page photo — `andy.jpg` in architectural square frame with gold corner brackets
 - [x] Dev branch workflow — Vercel ignores non-main branches
+- [x] Content-rule audit — removed em dashes from public copy/metadata, replaced "Andy" with "Andrew Wentzloff", replaced "Azure AD" with "Microsoft Entra ID"
+- [x] Unused Next.js starter SVGs removed from `public/`
