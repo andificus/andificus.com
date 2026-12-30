@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 
 export const runtime = 'edge'
-export const alt = 'Andificus — Andrew Wentzloff'
+export const alt = 'Andificus, Andrew Wentzloff'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -56,6 +56,7 @@ export default async function OGImage() {
         {/* Andificus mark */}
         <img
           src={`${baseUrl}/images/andificus-mark.png`}
+          alt=""
           width={160}
           height={160}
           style={{ objectFit: 'contain', position: 'relative' }}

@@ -1,150 +1,149 @@
 'use client'
 
 import Image from 'next/image'
+import Divider from './Divider'
+import GeometricMarker, { type MarkerVariant } from './GeometricMarker'
 import { FadeUp, SectionHeading, StaggerGrid, StaggerCard } from './Motion'
-
 
 const PHOTO_SRC: string | null = '/images/andy.jpg'
 
-const FOCUS_AREAS = [
+interface FocusArea {
+  marker: MarkerVariant
+  title: string
+  desc: string
+  featured?: boolean
+}
+
+const FOCUS_AREAS: FocusArea[] = [
   {
-    icon: '☁️',
+    marker: 'orb',
     title: 'Cloud Infrastructure',
-    desc: 'Azure AD, identity management, and enterprise-scale cloud operations. Expanding across Azure, AWS, and Google Cloud environments.',
+    desc: 'Microsoft Entra ID, identity governance, and resilient cloud operations. Expanding deeper across Azure, AWS, and Google Cloud environments.',
+    featured: true,
   },
   {
-    icon: '🖥️',
+    marker: 'axis',
     title: 'Systems Administration',
-    desc: 'Windows Server, MDM, and endpoint management across large multi-location enterprise environments.',
+    desc: 'Windows Server, MDM, and endpoint architecture across complex multi-location enterprise environments.',
   },
   {
-    icon: '🔐',
+    marker: 'shield',
     title: 'IT Security',
-    desc: 'RACF, Windows security, GRC workflows, and security analysis in high-stakes enterprise settings.',
+    desc: 'RACF, Windows security, GRC workflows, and security analysis in high-stakes environments where reliability matters.',
   },
   {
-    icon: '🌐',
+    marker: 'compass',
     title: 'Web Development',
-    desc: 'Next.js, React, TypeScript, and Tailwind. Building production applications with clean fundamentals and real deployments.',
+    desc: 'Designing and shipping fast static web applications with clean fundamentals, careful typography, and deliberate structure.',
   },
 ]
 
-
-
 const JOURNEY = [
   `It started with a Tandy 1000HX. My uncle passed it down to us when I was a kid, and I thought I was one step closer to working on a starship. Growing up watching Star Trek, Star Wars, and the Alien films, I was convinced it was unfair that we did not have that level of technology yet. When that computer landed in our house, I spent endless hours learning MS-DOS and Windows 3.0, and eventually took the whole thing apart screw by screw just to see what was inside.`,
-  `In high school I took keyboarding and Visual Basic 6 classes. Programming did not click right away, and I assumed IT would probably require a degree I did not have. So I took a path through customer service, where I ended up working with AS/400 systems and quietly became the person everyone came to when something did not work. A few years in, I applied for a helpdesk position on a whim. No formal training, no certifications. I did not expect to get it. I got the call, got the offer, and never looked back.`,
-  `From the helpdesk I moved into remote job entry and batch processing in mainframe environments, working with JCL, COBOL, RACF, and QWS3270. That work led me to an enterprise IT security team, where I was introduced to Microsoft Azure for the first time. Azure AD clicked immediately and became a core focus.`,
-  `Later, as part of a two-person IT team supporting a large multi-location organization, I took ownership of the full picture: infrastructure, Azure AD, MDM, SharePoint, and GRC. I also inherited the company website, a VB.NET Framework 3 application. I migrated it to ASP.NET Core, then again to WordPress, largely on my own initiative. Somewhere in that process I realized I genuinely enjoyed web development. That led directly to building Andificus, my current project built with Next.js, React, and TypeScript.`,
+  `In high school I took keyboarding and Visual Basic 6 classes. Programming did not click right away, and I assumed IT would probably require a degree I did not have. So I took a path through customer service, where I ended up working with AS/400 systems and quietly became the person everyone came to when something did not work. A few years in, I applied for a helpdesk position on a whim. No formal training, no credentials on paper. I did not expect to get it. I got the call, got the offer, and never looked back.`,
+  `From the helpdesk I moved into remote job entry and batch processing in mainframe environments, working with JCL, COBOL, RACF, and QWS3270. That work led me to an enterprise IT security team, where I was introduced to Microsoft Azure for the first time. Identity architecture clicked immediately and became a core focus.`,
+  `Later, as part of a two-person IT team supporting a large multi-location organization, I took ownership of the full picture: infrastructure, identity management, MDM, SharePoint, and GRC. I also inherited the company website, a VB.NET Framework 3 application. I migrated it to ASP.NET Core, then again to WordPress, largely on my own initiative. Somewhere in that process I realized I genuinely enjoyed web development. That led directly to building Andificus, my current creative and technical home on the web.`,
 ]
 
 export default function AboutPageContent() {
   return (
-    <main style={{ maxWidth: 860, margin: '0 auto', padding: '60px 24px 80px' }}>
+    <main className="aboutMain">
 
       {/* ── Hero ── */}
       <FadeUp>
-        <div style={{ display: 'flex', gap: 40, alignItems: 'center', marginBottom: 64, flexWrap: 'wrap' }}>
+        <section className="aboutHero" aria-label="Introduction">
           {PHOTO_SRC && (
-            <Image
-              src={PHOTO_SRC}
-              alt="Andy Wentzloff"
-              width={160}
-              height={160}
-              priority
-              style={{ borderRadius: '50%', objectFit: 'cover', flexShrink: 0, border: '3px solid var(--border)' }}
-            />
+            <div className="portraitFrame">
+              <Image
+                src={PHOTO_SRC}
+                alt="Andrew Wentzloff"
+                width={184}
+                height={184}
+                priority
+                className="portraitImage"
+              />
+            </div>
           )}
-          <div style={{ flex: 1, minWidth: 260 }}>
-            <p style={{ fontSize: 13, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--link)', margin: '0 0 8px' }}>
+          <div className="aboutIntro">
+            <p className="eyebrow aboutEyebrow">
               Technologist · Creator · Lifelong Learner
             </p>
-            <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 800, letterSpacing: '-0.03em', margin: '0 0 16px' }}>
+            <h1 className="titleHeading">
               Andrew Wentzloff
             </h1>
-            <p className="p" style={{ fontSize: 17, maxWidth: 580, margin: '0 0 20px' }}>
-              15 years of hands-on IT experience spanning mainframe operations, enterprise
-              security, cloud infrastructure, and modern web development. Based in the Quad
-              Cities. Open to remote, hybrid, and local opportunities.
+            <p className="aboutLead">
+              Fifteen years of hands-on technology work spanning mainframe operations,
+              enterprise security, cloud infrastructure, and modern web development.
+              Based in the Quad Cities. Open to remote, hybrid, and local opportunities.
             </p>
-
-
-            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-              <a href="https://www.linkedin.com/in/andywentzloff" target="_blank" rel="noopener noreferrer" className="btn btnPrimary">LinkedIn</a>
-              <a href="https://github.com/andificus" target="_blank" rel="noopener noreferrer" className="btn btnGhost">GitHub</a>
+            <div className="aboutActions">
+              <a
+                href="https://www.linkedin.com/in/andywentzloff"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btnPrimary"
+              >
+                LinkedIn
+              </a>
+              <a
+                href="https://github.com/andificus"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btnGhost"
+              >
+                GitHub
+              </a>
             </div>
           </div>
-        </div>
+        </section>
       </FadeUp>
 
+      <Divider />
+
       {/* ── My Journey ── */}
-      <FadeUp delay={0.1}>
-        <section style={{ marginBottom: 64 }}>
+      <FadeUp delay={0.08}>
+        <section className="aboutSection">
           <SectionHeading title="My Journey" />
-          <div className="card" style={{ padding: 32, display: 'flex', flexDirection: 'column', gap: 0 }}>
+          <div className="card journeyCard">
             {JOURNEY.map((para, i) => (
-              <div
-                key={i}
-                style={{
-                  borderLeft: '3px solid var(--link)',
-                  paddingLeft: 20,
-                  marginBottom: i < JOURNEY.length - 1 ? 28 : 0,
-                  opacity: 0.6 + i * 0.12,
-                }}
-              >
-                <p className="p" style={{ margin: 0 }}>{para}</p>
+              <div key={i} className="journeyEntry">
+                <p className="p">{para}</p>
               </div>
             ))}
           </div>
         </section>
       </FadeUp>
 
+      <Divider />
+
       {/* ── Areas of Focus ── */}
-      <FadeUp delay={0.15}>
-        <section style={{ marginBottom: 64 }}>
+      <FadeUp delay={0.12}>
+        <section className="aboutSection">
           <SectionHeading title="Areas of Focus" />
-          <StaggerGrid style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: 16 }}>
+          <StaggerGrid className="aboutFocusGrid">
             {FOCUS_AREAS.map((area) => (
               <StaggerCard key={area.title}>
-                <div
-                  className="card"
-                  style={{
-                    padding: 24,
-                    borderTop: '3px solid var(--link)',
-                    height: '100%',
-                    boxSizing: 'border-box',
-                  }}
+                <article
+                  className={`card aboutFocusCard${area.featured ? ' cardFeatured' : ''}`}
                 >
-                  <div style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    width: 48,
-                    height: 48,
-                    borderRadius: 12,
-                    background: 'color-mix(in srgb, var(--link) 15%, transparent)',
-                    fontSize: 24,
-                    marginBottom: 16,
-                  }}>
-                    {area.icon}
-                  </div>
-                  <h3 style={{ margin: '0 0 8px', fontSize: 15, fontWeight: 700 }}>{area.title}</h3>
-                  <p className="p" style={{ margin: 0 }}>{area.desc}</p>
-                </div>
+                  <GeometricMarker variant={area.marker} />
+                  <h3 className="aboutFocusTitle">{area.title}</h3>
+                  <p className="p">{area.desc}</p>
+                </article>
               </StaggerCard>
             ))}
           </StaggerGrid>
         </section>
       </FadeUp>
 
-
+      <Divider />
 
       {/* ── Beyond Work ── */}
-      <FadeUp delay={0.25}>
-        <section style={{ marginBottom: 64 }}>
+      <FadeUp delay={0.16}>
+        <section className="aboutSection">
           <SectionHeading title="Beyond Work" />
-          <div className="card" style={{ padding: 32 }}>
-            <p className="p" style={{ margin: 0 }}>
+          <div className="card beyondCard">
+            <p className="p">
               Outside of technology I am working on a fantasy novel, a long-term project
               that takes as much patience and discipline as any technical challenge. I do
               art, graphic design, and photography, which is probably why I care as much
@@ -154,7 +153,6 @@ export default function AboutPageContent() {
           </div>
         </section>
       </FadeUp>
-
 
     </main>
   )
